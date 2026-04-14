@@ -1,0 +1,27 @@
+Báo cáo phân tích và Thiết kế giải pháp
+
+1. Xác định I/O:
+Input: withdrawAmount (Số nguyên hoặc số thực - đề xuất dùng Long để chứa số tiền lớn).
+Output: Boolean (true nếu hợp lệ, false nếu vi phạm). Nếu false, trả về thông báo lỗi:
+"Số tiền rút phải từ 50.000 và là bội số của 10.000".
+
+
+2. Phương án sử dụng Custom Annotation:
+Tạo một Annotation tên là @MultipleOfTenThousand.
+Tạo một Class xử lý logic tên là MultipleOfTenThousandValidator.
+Ưu điểm: Tái sử dụng được ở nhiều nơi (Rút tiền, Chuyển khoản, Nạp tiền) mà không cần viết lại if-else.
+
+
+3. Sơ đồ logic kiểm tra (Pseudocode):
+Plaintext
+FUNCTION isValid(value, context):
+    IF value IS NULL:
+        RETURN TRUE  // Theo Best Practice, @NotNull sẽ đảm nhiệm việc chặn null riêng
+
+    IF value < 50000:
+        RETURN FALSE // Vi phạm điều kiện tối thiểu
+
+    IF value % 10000 != 0:
+        RETURN FALSE // Vi phạm điều kiện bội số
+
+    RETURN TRUE
